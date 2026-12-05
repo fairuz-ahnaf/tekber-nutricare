@@ -1,13 +1,11 @@
-
 import 'package:flutter/material.dart';
 
+import '../../../core/app_config.dart';
+import '../../../core/demo_session.dart';
+import '../../../core/supabase_config.dart';
 import '../../../core/theme.dart';
 import '../models/food_diary_entry.dart';
 import '../services/food_diary_service.dart';
-
-// SEMENTARA: belum ada fitur login, jadi id user ditulis manual.
-// Ganti dengan id user yang login setelah fitur auth selesai.
-const int currentUserId = 1;
 
 class FoodDiaryPage extends StatefulWidget {
   final FoodDiaryService? service;
@@ -37,8 +35,20 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
       errorMessage = null;
     });
 
+    // Mode memory tidak punya Supabase; halaman lama ini cukup kosong.
+    if (widget.service == null && !AppConfig.useSupabase) {
+      setState(() {
+        entries = [];
+        isLoading = false;
+      });
+      return;
+    }
+
     try {
-      final result = await service.getEntries(currentUserId, DateTime.now());
+      final mahasiswaId = AppConfig.useSupabase
+          ? (supabase.auth.currentUser?.id ?? demoSession.userId)
+          : demoSession.userId;
+      final result = await service.getEntries(mahasiswaId, DateTime.now());
       setState(() {
         entries = result;
         isLoading = false;
@@ -57,8 +67,12 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
   final double targetProtein = 120;
   final double targetLemak = 100;
 
-  // Harus sama persis dengan isi kolom `waktu_makan` di database.
-  final List<String> waktuMakanList = ['Sarapan', 'Makan Siang', 'Makan Malam'];
+  // Nilai kolom `waktu_makan` (DB skema 2.0) -> label tampilan.
+  final Map<String, String> waktuMakanList = {
+    'sarapan': 'Sarapan',
+    'makan_siang': 'Makan Siang',
+    'makan_malam': 'Makan Malam',
+  };
 
   double get totalKalori => entries.fold(0, (sum, e) => sum + e.kalori);
   double get totalKarbo => entries.fold(0, (sum, e) => sum + e.karboG);
@@ -129,8 +143,8 @@ class _FoodDiaryPageState extends State<FoodDiaryPage> {
           const SizedBox(height: 16),
           _buildSectionTitle('Food Diary'),
           const SizedBox(height: 12),
-          for (final waktu in waktuMakanList)
-            _buildMealCard(waktu, kaloriPerWaktu(waktu)),
+          for (final waktu in waktuMakanList.entries)
+            _buildMealCard(waktu.value, kaloriPerWaktu(waktu.key)),
           const SizedBox(height: 8),
           _buildSectionTitle('Nutrition'),
           const SizedBox(height: 12),

@@ -4,11 +4,14 @@ import '../models/food_diary_entry.dart';
 // Semua akses tabel `food_diary` di Supabase lewat class ini.
 class FoodDiaryService {
   // Ambil semua makanan milik user pada tanggal tertentu.
-  Future<List<FoodDiaryEntry>> getEntries(int userId, DateTime tanggal) async {
+  Future<List<FoodDiaryEntry>> getEntries(
+    String mahasiswaId,
+    DateTime tanggal,
+  ) async {
     final data = await supabase
         .from('food_diary')
         .select()
-        .eq('user_id', userId)
+        .eq('mahasiswa_id', mahasiswaId)
         .eq('tanggal', formatTanggal(tanggal))
         .order('id');
 

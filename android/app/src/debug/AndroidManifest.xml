@@ -4,4 +4,17 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- url_launcher: buka tautan Meet / PDF resume di browser eksternal. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="http"/>
+        </intent>
+    </queries>
+    <!-- Cleartext HANYA debug: Supabase lokal di http://10.0.2.2:54321. -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>

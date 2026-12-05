@@ -8,11 +8,14 @@ import 'package:nutricare/features/tracking/services/food_diary_service.dart';
 // Service palsu supaya test tidak menghubungi Supabase sungguhan.
 class FakeFoodDiaryService extends FoodDiaryService {
   @override
-  Future<List<FoodDiaryEntry>> getEntries(int userId, DateTime tanggal) async {
+  Future<List<FoodDiaryEntry>> getEntries(
+    String mahasiswaId,
+    DateTime tanggal,
+  ) async {
     return [
       FoodDiaryEntry(
         namaMakanan: 'Sereal Gandum',
-        waktuMakan: 'Sarapan',
+        waktuMakan: 'sarapan',
         tanggal: tanggal,
         kalori: 440,
         karboG: 60,
@@ -21,7 +24,7 @@ class FakeFoodDiaryService extends FoodDiaryService {
       ),
       FoodDiaryEntry(
         namaMakanan: 'Nasi Pecel Madiun',
-        waktuMakan: 'Makan Siang',
+        waktuMakan: 'makan_siang',
         tanggal: tanggal,
         kalori: 600,
         karboG: 95,
@@ -30,7 +33,7 @@ class FakeFoodDiaryService extends FoodDiaryService {
       ),
       FoodDiaryEntry(
         namaMakanan: 'Sup Sayur',
-        waktuMakan: 'Makan Malam',
+        waktuMakan: 'makan_malam',
         tanggal: tanggal,
         kalori: 240,
         karboG: 45,

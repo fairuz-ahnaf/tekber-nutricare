@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'app_shell.dart';
 import 'core/supabase_config.dart';
 import 'core/theme.dart';
-import 'features/tracking/pages/food_diary_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,7 +19,7 @@ class NutriCareApp extends StatelessWidget {
       title: 'NutriCare',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
-      home: const FoodDiaryPage(),
+      home: const AppShell(),
     );
   }
 }
