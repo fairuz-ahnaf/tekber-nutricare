@@ -10,6 +10,7 @@ import '../data/nutriplate_repository.dart';
 import '../models/menu.dart';
 import '../widgets/catat_menu.dart';
 import '../widgets/menu_cards.dart';
+import 'kelola_menu_page.dart';
 import 'menu_detail_page.dart';
 
 class NutriPlatePage extends StatefulWidget {
@@ -37,6 +38,8 @@ class _NutriPlatePageState extends State<NutriPlatePage> {
   bool _tinggiProtein = false;
   bool _bebasAlergen = false;
   bool _tampilkanBerisiko = false;
+  // Dibuat oleh Muhammad Fairuz Ahnaf (NRP 5026241169)
+  bool _bolehKelola = false; // tombol "Kelola menu" untuk admin / ahli gizi
 
   NutriPlateRepository get _repo => widget.repository;
   DemoSession get _session => widget.session;
@@ -64,10 +67,13 @@ class _NutriPlatePageState extends State<NutriPlatePage> {
       final hasil = await Future.wait([
         _repo.ambilMenus(),
         _repo.totalKaloriHariIni(),
+        // Dibuat oleh Muhammad Fairuz Ahnaf (NRP 5026241169)
+        _repo.bolehKelolaMenu().catchError((_) => false),
       ]);
       setState(() {
         _menus = hasil[0] as List<Menu>;
         _totalKalori = hasil[1] as double;
+        _bolehKelola = hasil[2] as bool;
         _loading = false;
       });
     } catch (e) {
@@ -99,6 +105,14 @@ class _NutriPlatePageState extends State<NutriPlatePage> {
       ),
     );
     _muat(); // rating/sisa kalori bisa berubah setelah dari detail
+  }
+
+  // Dibuat oleh Muhammad Fairuz Ahnaf (NRP 5026241169)
+  Future<void> _bukaKelolaMenu() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => KelolaMenuPage(repository: _repo)),
+    );
+    if (mounted) _muat(); // katalog bisa berubah setelah tambah/ubah/hapus
   }
 
   Future<void> _tambah(Menu menu) async {
@@ -152,6 +166,17 @@ class _NutriPlatePageState extends State<NutriPlatePage> {
       ),
       children: [
         _buildHeader(),
+        if (_bolehKelola) ...[
+          const SizedBox(height: NutriCareSpacing.xs),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: OutlinedButton.icon(
+              onPressed: _bukaKelolaMenu,
+              icon: const Icon(Icons.edit_note_rounded),
+              label: const Text('Kelola menu'),
+            ),
+          ),
+        ],
         const SizedBox(height: NutriCareSpacing.md),
         _buildBannerAlergen(),
         const SizedBox(height: NutriCareSpacing.md),

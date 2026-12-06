@@ -1,5 +1,6 @@
 import '../../../core/demo_session.dart';
 import '../models/menu.dart';
+import '../models/menu_form.dart';
 import 'nutriplate_repository.dart';
 import 'nutriplate_seed.dart';
 
@@ -9,15 +10,22 @@ class InMemoryNutriPlateRepository implements NutriPlateRepository {
   final DemoSession session;
   final Duration delay;
   bool gagal;
+  // Dibuat oleh Muhammad Fairuz Ahnaf (NRP 5026241169)
+  // Mode memory tidak punya peran login, jadi default true agar CRUD bisa dicoba.
+  bool bolehKelola;
 
   final List<DiaryEntry> diary;
   final List<MenuReview> _ulasan;
   final List<Menu> _menus;
+  // Dibuat oleh Muhammad Fairuz Ahnaf (NRP 5026241169)
+  late final List<Stan> _stan = _stanUnik(_menus);
+  int _idBerikut = 1000;
 
   InMemoryNutriPlateRepository({
     this.session = demoSession,
     this.delay = Duration.zero,
     this.gagal = false,
+    this.bolehKelola = true,
     DateTime? sekarang,
   }) : _menus = seedMenus(sekarang ?? DateTime.now()),
        _ulasan = seedUlasan(sekarang ?? DateTime.now()),
@@ -127,4 +135,109 @@ class InMemoryNutriPlateRepository implements NutriPlateRepository {
       ),
     );
   }
+
+  // ---- Dibuat oleh Muhammad Fairuz Ahnaf (NRP 5026241169) ----
+  // CRUD data menu. Perubahan hanya bertahan selama app hidup.
+
+  static const _alergenContoh = [
+    AlergenOption(id: 1, nama: 'Kacang tanah'),
+    AlergenOption(id: 2, nama: 'Kacang pohon (mete)'),
+    AlergenOption(id: 3, nama: 'Susu / laktosa'),
+    AlergenOption(id: 4, nama: 'Seafood'),
+    AlergenOption(id: 5, nama: 'Gluten'),
+    AlergenOption(id: 6, nama: 'Telur'),
+  ];
+
+  static List<Stan> _stanUnik(List<Menu> menus) {
+    final hasil = <int, Stan>{};
+    for (final m in menus) {
+      hasil.putIfAbsent(m.stan.id, () => m.stan);
+    }
+    return hasil.values.toList();
+  }
+
+  @override
+  Future<bool> bolehKelolaMenu() async {
+    await _tunggu();
+    return bolehKelola;
+  }
+
+  @override
+  Future<List<Stan>> ambilStan() async {
+    await _tunggu();
+    return List.unmodifiable(_stan);
+  }
+
+  @override
+  Future<List<AlergenOption>> ambilAlergen() async {
+    await _tunggu();
+    return _alergenContoh;
+  }
+
+  Menu _susunMenu(int id, MenuForm form) {
+    final stan = _stan.firstWhere(
+      (s) => s.id == form.stanId,
+      orElse: () => throw StateError('Stan tidak ditemukan.'),
+    );
+    return Menu(
+      id: id,
+      stan: stan,
+      nama: form.nama.trim(),
+      deskripsi: form.deskripsi.trim(),
+      kategori: form.kategori,
+      harga: form.harga,
+      porsi: form.porsi.trim().isEmpty ? 'Porsi normal' : form.porsi.trim(),
+      kalori: form.kalori,
+      karboG: form.karboG,
+      proteinG: form.proteinG,
+      lemakG: form.lemakG,
+      seratG: form.seratG,
+      komposisi: form.komposisi,
+      sumberGizi: form.sumberGizi.trim().isEmpty ? 'TKPI' : form.sumberGizi,
+      alergen: [
+        for (final a in form.alergen)
+          MenuAlergen(
+            alergenId: a.alergenId,
+            nama: _alergenContoh
+                .firstWhere(
+                  (o) => o.id == a.alergenId,
+                  orElse: () => AlergenOption(id: a.alergenId, nama: '?'),
+                )
+                .nama,
+            keterangan: a.keterangan,
+          ),
+      ],
+      opsiPesan: [
+        for (final label in form.opsiPesan)
+          OpsiPesan(id: _idBerikut++, label: label),
+      ],
+    );
+  }
+
+  @override
+  Future<Menu> buatMenu(MenuForm form) async {
+    await _tunggu();
+    final baru = _susunMenu(_idBerikut++, form);
+    _menus.add(baru);
+    return baru;
+  }
+
+  @override
+  Future<Menu> ubahMenu(int menuId, MenuForm form) async {
+    await _tunggu();
+    final index = _menus.indexWhere((m) => m.id == menuId);
+    if (index < 0) throw StateError('Menu tidak ditemukan.');
+    final baru = _susunMenu(menuId, form);
+    _menus[index] = baru;
+    return baru;
+  }
+
+  @override
+  Future<void> hapusMenu(int menuId) async {
+    await _tunggu();
+    final index = _menus.indexWhere((m) => m.id == menuId);
+    if (index < 0) throw StateError('Menu tidak ditemukan.');
+    _menus.removeAt(index);
+  }
+  // ------------------------------------------------------------
 }
