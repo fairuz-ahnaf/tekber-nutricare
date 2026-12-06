@@ -37,9 +37,12 @@ dependencies:
   supabase_flutter: ^2.18.3
   flutter_dotenv: ^6.0.2
   url_launcher: ^6.3.1
+  pdf: 3.11.3
   # Dibuat oleh M Erfan Zidni NRP 5026241177
   # State management bersama (materi W4: Provider + ChangeNotifier).
   provider: ^6.1.5
+  flutter_svg: ^2.5.1
+  web: ^1.1.2
   # -----------------------------------------------------------------------------
 
 dev_dependencies:
@@ -61,6 +64,7 @@ flutter:
   assets:
     - .env
     - assets/images/
+    - assets/images/expert/
     # Dibuat oleh Fauzan Azura NRP 5026241161
     - assets/images/common/
     - assets/images/splash/
