@@ -154,6 +154,7 @@ class _FormCatatanMakanState extends State<_FormCatatanMakan> {
       lemakG: _angka(lemak.text) ?? 0,
       catatan: widget.awal?.catatan,
       namaStan: widget.awal?.namaStan,
+      akurasiScan: widget.awal?.akurasiScan,
     );
     Navigator.pop(context, hasil);
   }

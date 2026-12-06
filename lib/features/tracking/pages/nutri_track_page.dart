@@ -104,6 +104,13 @@ class _NutriTrackPageState extends State<NutriTrackPage> {
     if (hasil != null) gantiTanggal(hasil);
   }
 
+  // Setelah kembali dari Calorie Scan, muat ulang supaya hasil scan tampil.
+  Future<void> bukaCalorieScan() async {
+    await Navigator.pushNamed(context, AppRoutes.calorieScan);
+    if (!mounted) return;
+    loadData();
+  }
+
   // ---------------------------------------------------------------- CRUD
 
   Future<void> tambah(String waktuMakan) async {
@@ -289,8 +296,7 @@ class _NutriTrackPageState extends State<NutriTrackPage> {
               onUbah: ubah,
               onHapus: hapus,
               onBukaNutriPlate: widget.onBukaNutriPlate,
-              onBukaScan: () =>
-                  Navigator.pushNamed(context, AppRoutes.calorieScan),
+              onBukaScan: bukaCalorieScan,
             ),
           ],
         ],

@@ -22,6 +22,7 @@ class CatatanMakan {
   final double lemakG;
   final String? catatan;
   final String? namaStan; // dari menus -> stan, untuk sumber nutriplate
+  final double? akurasiScan; // persen kecocokan Calorie Scan (sumber scan)
 
   const CatatanMakan({
     this.id,
@@ -39,6 +40,7 @@ class CatatanMakan {
     this.lemakG = 0,
     this.catatan,
     this.namaStan,
+    this.akurasiScan,
   });
 
   factory CatatanMakan.fromMap(Map<String, dynamic> map) {
@@ -61,6 +63,7 @@ class CatatanMakan {
       lemakG: _angka(map['lemak_g'], 0),
       catatan: map['catatan'] as String?,
       namaStan: stan is Map ? stan['nama'] as String? : null,
+      akurasiScan: (map['akurasi_scan'] as num?)?.toDouble(),
     );
   }
 
@@ -91,6 +94,7 @@ class CatatanMakan {
     'mahasiswa_id': mahasiswaId,
     'sumber': sumber,
     'menu_id': menuId,
+    'akurasi_scan': akurasiScan,
   };
 
   CatatanMakan copyWith({
@@ -122,6 +126,7 @@ class CatatanMakan {
     lemakG: lemakG ?? this.lemakG,
     catatan: catatan ?? this.catatan,
     namaStan: namaStan,
+    akurasiScan: akurasiScan,
   );
 
   // Badge di samping nama makanan.

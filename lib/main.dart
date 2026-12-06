@@ -17,6 +17,7 @@ import 'features/splash/pages/splash_page.dart';
 // -----------------------------------------------------------------------------
 // Dibuat oleh Azizah Alhasna NRP 5026241186
 import 'features/notifikasi/pages/notifikasi_page.dart';
+import 'features/tracking/pages/calorie_scan_page.dart';
 // -----------------------------------------------------------------------------
 
 Future<void> main() async {
@@ -55,6 +56,7 @@ class NutriCareApp extends StatelessWidget {
         AppRoutes.biodata: (_) => const AppShell(),
         // Dibuat oleh Azizah Alhasna NRP 5026241186
         AppRoutes.notifikasi: (_) => const NotifikasiPage(),
+        AppRoutes.calorieScan: (_) => const CalorieScanPage(),
         // ---------------------------------------------------------------------
       },
       onUnknownRoute: AppRoutes.onUnknownRoute,
