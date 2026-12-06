@@ -19,10 +19,13 @@ import 'features/promo/data/in_memory_promo_repository.dart';
 import 'features/promo/data/promo_repository.dart';
 import 'features/promo/data/supabase_promo_repository.dart';
 // -----------------------------------------------------------------------------
-import 'features/tracking/pages/food_diary_page.dart';
+// Dibuat oleh Azizah Alhasna NRP 5026241186
+// Tab pertama memakai Nutri Track (desain 12) menggantikan Food Diary lama.
+import 'features/tracking/pages/nutri_track_page.dart';
+// -----------------------------------------------------------------------------
 
 // Shell navigasi SEMENTARA (NavigationBar) sampai shell resmi dibuat.
-// Halaman Food Diary lama tetap dipakai apa adanya.
+// Tab pertama: Nutri Track (pengganti halaman Food Diary lama).
 class AppShell extends StatefulWidget {
   final NutriPlateRepository? nutriPlateRepository;
   final ConsultationRepository? consultationRepository;
@@ -73,14 +76,16 @@ class _AppShellState extends State<AppShell> {
           ? SupabasePromoRepository()
           : InMemoryPromoRepository());
 
-  // Urutan tab: 0 Food Diary, 1 NutriPlate, 2 Dokter, 3 Record, 4 NutriSight.
+  // Urutan tab: 0 Nutri Track, 1 NutriPlate, 2 Dokter, 3 Record, 4 NutriSight.
   void _pindahTab(int index) => setState(() => _index = index);
   // ---------------------------------------------------------------------------
 
   @override
   Widget build(BuildContext context) {
     final pages = [
-      const FoodDiaryPage(),
+      // Dibuat oleh Azizah Alhasna NRP 5026241186
+      NutriTrackPage(onBukaNutriPlate: () => _pindahTab(1)),
+      // -----------------------------------------------------------------------
       NutriPlatePage(repository: _nutriPlateRepo),
       DokterPage(repository: _consultationRepo),
       ConsultationRecordPage(repository: _consultationRepo),
@@ -100,11 +105,13 @@ class _AppShellState extends State<AppShell> {
         selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: const [
+          // Dibuat oleh Azizah Alhasna NRP 5026241186
           NavigationDestination(
-            icon: Icon(Icons.book_outlined),
-            selectedIcon: Icon(Icons.book_rounded),
-            label: 'Food Diary',
+            icon: Icon(Icons.edit_note_outlined),
+            selectedIcon: Icon(Icons.edit_note_rounded),
+            label: 'Nutri Track',
           ),
+          // -------------------------------------------------------------------
           NavigationDestination(
             icon: Icon(Icons.restaurant_outlined),
             selectedIcon: Icon(Icons.restaurant_rounded),

@@ -21,6 +21,10 @@ abstract final class AppRoutes {
   /// Profile Page (22-profile), PIC Fabian. Dipanggil dari avatar header.
   static const profil = '/profil';
   // ---------------------------------------------------------------------------
+  // Dibuat oleh Azizah Alhasna NRP 5026241186
+  /// Calorie Scan (14-calorie-scan), PIC Hasna. Dipanggil dari Nutri Track.
+  static const calorieScan = '/calorie-scan';
+  // ---------------------------------------------------------------------------
 
   static Route<void> onUnknownRoute(RouteSettings settings) {
     return MaterialPageRoute<void>(
