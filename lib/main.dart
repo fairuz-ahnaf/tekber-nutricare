@@ -15,6 +15,9 @@ import 'features/auth/services/in_memory_auth_service.dart';
 // Dibuat oleh Fauzan Azura NRP 5026241161
 import 'features/splash/pages/splash_page.dart';
 // -----------------------------------------------------------------------------
+// Dibuat oleh Azizah Al Hasnana NRP 5026241186
+import 'features/notifikasi/pages/notifikasi_page.dart';
+// -----------------------------------------------------------------------------
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -50,6 +53,9 @@ class NutriCareApp extends StatelessWidget {
       routes: {
         // Sementara langsung ke AppShell. Fabian: ganti dengan BiodataScreen.
         AppRoutes.biodata: (_) => const AppShell(),
+                // Dibuat oleh Azizah Al Hasnana NRP 5026241186
+        AppRoutes.notifikasi: (_) => const NotifikasiPage(),
+        // ---------------------------------------------------------------------
       },
       onUnknownRoute: AppRoutes.onUnknownRoute,
       // -----------------------------------------------------------------------
