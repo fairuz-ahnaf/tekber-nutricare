@@ -13,6 +13,7 @@ import '../theme/auth_theme.dart';
 import '../widgets/auth_widgets.dart';
 import '../widgets/loading_button.dart';
 import '../widgets/otp_input.dart';
+import '../widgets/expert_auth_widgets.dart';
 import 'new_password_screen.dart';
 import 'register_screen.dart';
 
@@ -20,7 +21,10 @@ import 'register_screen.dart';
 const resendCooldown = Duration(seconds: 60);
 
 class OtpScreen extends StatefulWidget {
-  const OtpScreen({super.key});
+  const OtpScreen({super.key, this.expert = false});
+
+  /// true = alur Ahli Gizi.
+  final bool expert;
 
   @override
   State<OtpScreen> createState() => _OtpScreenState();
@@ -70,7 +74,9 @@ class _OtpScreenState extends State<OtpScreen> {
     }
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute<void>(builder: (_) => const NewPasswordScreen()),
+      MaterialPageRoute<void>(
+        builder: (_) => NewPasswordScreen(expert: widget.expert),
+      ),
     );
   }
 
@@ -107,8 +113,10 @@ class _OtpScreenState extends State<OtpScreen> {
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
           Text(
-            'Cek kotak masuk emailmu, lalu masukkan $otpLength digit kode OTP untuk melanjutkan '
-            'pemantauan gizimu.',
+            widget.expert
+                ? 'Cek kotak masuk email profesionalmu, lalu masukkan $otpLength digit kode OTP untuk melanjutkan.'
+                : 'Cek kotak masuk emailmu, lalu masukkan $otpLength digit kode OTP untuk melanjutkan '
+                      'pemantauan gizimu.',
             style: textTheme.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
           ),
           const SizedBox(height: 24),
@@ -158,10 +166,11 @@ class _OtpScreenState extends State<OtpScreen> {
               ),
               const OrDivider(),
               const SizedBox(height: 20),
-              const TipsCard(),
+              widget.expert ? const ExpertHelpCard() : const TipsCard(),
             ],
           ),
           const SizedBox(height: 32),
+          if (!widget.expert)
           TextLinkRow(
             text: 'Belum punya akun NutriCare?',
             linkLabel: 'Daftar akun baru',

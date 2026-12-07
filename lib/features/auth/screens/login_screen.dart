@@ -19,7 +19,8 @@ import 'role_selection_screen.dart';
 import '../../../core/app_config.dart';
 import '../../../core/supabase_config.dart';
 import '../../consultation/data/supabase_expert_repository.dart';
-import '../../consultation/pages/expert_portal_page.dart';
+import '../../consultation/pages/expert_home_page.dart';
+import '../widgets/expert_auth_widgets.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key, this.expert = false});
@@ -64,8 +65,8 @@ class _LoginScreenState extends State<LoginScreen> {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute<void>(
-            settings: const RouteSettings(name: '/ahli-gizi/portal'),
-            builder: (_) => const ExpertPortal(),
+            settings: const RouteSettings(name: '/ahli-gizi/home'),
+            builder: (_) => const ExpertHomePage(),
           ),
         );
       } catch (_) {
@@ -91,7 +92,10 @@ class _LoginScreenState extends State<LoginScreen> {
       context,
       MaterialPageRoute<void>(
         builder: (_) =>
-            ForgotPasswordScreen(initialEmail: _emailController.text.trim()),
+            ForgotPasswordScreen(
+              initialEmail: _emailController.text.trim(),
+              expert: widget.expert,
+            ),
       ),
     );
   }
@@ -128,10 +132,15 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: _StudentChip(),
                 ),
               const SizedBox(height: 8),
-              Text('Selamat datang kembali', style: textTheme.headlineSmall),
+              Text(
+                widget.expert ? 'Masuk sebagai Ahli Gizi' : 'Selamat datang kembali',
+                style: textTheme.headlineSmall,
+              ),
               const SizedBox(height: 4),
               Text(
-                'Masuk dengan email myITS atau username untuk melanjutkan pemantauan gizimu.',
+                widget.expert
+                    ? 'Akses jadwal konsultasi, Food Diary pasien, dan terbitkan resume diet mahasiswa ITS.'
+                    : 'Masuk dengan email myITS atau username untuk melanjutkan pemantauan gizimu.',
                 style: textTheme.bodyLarge?.copyWith(
                   color: colors.onSurfaceVariant,
                 ),
@@ -140,8 +149,8 @@ class _LoginScreenState extends State<LoginScreen> {
               AuthCard(
                 children: [
                   AuthTextField(
-                    label: 'Email / Username',
-                    trailingHint: 'NRP / Akun kampus',
+                    label: widget.expert ? 'Email profesional' : 'Email / Username',
+                    trailingHint: widget.expert ? 'Akun ahli gizi' : 'NRP / Akun kampus',
                     controller: _emailController,
                     prefixIcon: Icons.alternate_email,
                     hintText: 'contoh: raka.21@student.its.ac.id',
@@ -176,7 +185,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     onPressed: _submit,
                   ),
                   const SizedBox(height: 20),
-                  const OrDivider(label: 'atau masuk lebih cepat'),
+                  if (!widget.expert)
+                    const OrDivider(label: 'atau masuk lebih cepat'),
                   const SizedBox(height: 20),
                   if (!widget.expert)
                     _SsoButton(
@@ -186,7 +196,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
                   const SizedBox(height: 16),
-                  const TipsCard(),
+                  widget.expert ? const ExpertAdminNote() : const TipsCard(),
                 ],
               ),
               const SizedBox(height: 8),

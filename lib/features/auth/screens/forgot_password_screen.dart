@@ -11,11 +11,19 @@ import '../utils/auth_validators.dart';
 import '../widgets/auth_text_field.dart';
 import '../widgets/auth_widgets.dart';
 import '../widgets/loading_button.dart';
+import '../widgets/expert_auth_widgets.dart';
 import 'otp_screen.dart';
 import 'register_screen.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
-  const ForgotPasswordScreen({super.key, this.initialEmail = ''});
+  const ForgotPasswordScreen({
+    super.key,
+    this.initialEmail = '',
+    this.expert = false,
+  });
+
+  /// true = alur Ahli Gizi (teks profesional, tanpa tautan daftar akun).
+  final bool expert;
 
   /// Email yang sudah diketik di halaman Masuk, supaya tidak perlu diketik ulang.
   final String initialEmail;
@@ -44,7 +52,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       showAuthMessage(context, error);
       return;
     }
-    Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const OtpScreen()));
+    Navigator.push(context, MaterialPageRoute<void>(builder: (_) => OtpScreen(expert: widget.expert)));
   }
 
   @override
@@ -63,8 +71,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
           children: [
             Text(
-              'Masukkan email atau username kampusmu. Kami kirim kode OTP untuk melanjutkan '
-              'pemantauan gizimu.',
+              widget.expert
+                  ? 'Masukkan email profesionalmu. Kami kirim kode OTP untuk kembali mengakses jadwal dan data pasien.'
+                  : 'Masukkan email atau username kampusmu. Kami kirim kode OTP untuk melanjutkan '
+                        'pemantauan gizimu.',
               style: textTheme.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
             ),
             const SizedBox(height: 24),
@@ -92,10 +102,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 const SizedBox(height: 20),
                 const OrDivider(),
                 const SizedBox(height: 20),
-                const TipsCard(),
+                widget.expert ? const ExpertHelpCard() : const TipsCard(),
               ],
             ),
             const SizedBox(height: 32),
+            if (!widget.expert)
             TextLinkRow(
               text: 'Belum punya akun NutriCare?',
               linkLabel: 'Daftar akun baru',

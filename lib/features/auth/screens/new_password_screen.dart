@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/app_routes.dart';
 import '../providers/auth_provider.dart';
 import '../theme/auth_theme.dart';
 import '../utils/auth_validators.dart';
@@ -15,7 +16,10 @@ import '../widgets/loading_button.dart';
 import '../widgets/password_strength_meter.dart';
 
 class NewPasswordScreen extends StatefulWidget {
-  const NewPasswordScreen({super.key});
+  const NewPasswordScreen({super.key, this.expert = false});
+
+  /// true = alur Ahli Gizi: setelah disimpan kembali ke Masuk Ahli Gizi.
+  final bool expert;
 
   @override
   State<NewPasswordScreen> createState() => _NewPasswordScreenState();
@@ -53,7 +57,12 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
     }
     _saved = true;
     final messenger = ScaffoldMessenger.of(context);
-    Navigator.popUntil(context, (route) => route.isFirst);
+    Navigator.popUntil(
+      context,
+      (route) =>
+          route.isFirst ||
+          (widget.expert && route.settings.name == AppRoutes.loginAhliGizi),
+    );
     messenger
       ..hideCurrentSnackBar()
       ..showSnackBar(
